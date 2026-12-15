@@ -12,7 +12,7 @@ PasswordSettings::PasswordSettings(
 }
 
 void PasswordSettings::validate() const{
-    if (length == 0 || length > 128) throw std::invalid_argument("Password length must be between 1 and 1024" );
+    if (length == 0 || length > 128) throw std::invalid_argument("Password length must be between 1 and 128" );
     if (!lowercase && !uppercase && !digits && !special) throw std::invalid_argument("At least one character group must be selected");
     std::size_t groupCount = lowercase + uppercase + digits + special;
     if (length < groupCount) throw std::invalid_argument("Password length is less than the number of selected groups");
